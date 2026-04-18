@@ -1,5 +1,7 @@
 # ML Classifier Studio
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/sahil-exe-17/ML-Classifier-Studio)
+
 A full-stack web application to explore 5 ML classification algorithms interactively.
 
 ## Tech Stack

@@ -1,0 +1,25 @@
+services:
+  # Backend: FastAPI
+  - type: web
+    name: ml-classifier-backend
+    env: docker
+    rootDir: backend
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8080
+
+  # Frontend: React (Static Site)
+  - type: web
+    name: ml-classifier-frontend
+    env: static
+    rootDir: frontend
+    plan: free
+    buildCommand: npm install && npm run build
+    publishDir: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          name: ml-classifier-backend
+          type: web
+          property: host
